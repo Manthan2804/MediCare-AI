@@ -13,6 +13,7 @@ interface WelcomeScreenProps {
   savedProfile: PatientProfile | null;
   onSaveProfile: (profile: PatientProfile | null) => void;
   onPreviewEmergency?: () => void;
+  onPreviewSampleCard?: () => void;
 }
 
 export function WelcomeScreen({
@@ -22,6 +23,7 @@ export function WelcomeScreen({
   savedProfile,
   onSaveProfile,
   onPreviewEmergency,
+  onPreviewSampleCard,
 }: WelcomeScreenProps) {
   const [input, setInput] = useState('');
   const inputId = useId();
@@ -36,7 +38,9 @@ export function WelcomeScreen({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const trimmed = input.trim();
+
     if (!trimmed) return;
+
     onSubmitSymptom(trimmed);
     setInput('');
   };
@@ -56,7 +60,7 @@ export function WelcomeScreen({
         </div>
 
         <h1 className="font-display mt-4 text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-5xl">
-          What&apos;s bugging you{' '}
+          What's bugging you{' '}
           <span className="bg-gradient-to-r from-emerald-400 via-teal-400 to-sky-400 bg-clip-text text-transparent">
             today?
           </span>
@@ -67,7 +71,7 @@ export function WelcomeScreen({
         </p>
       </div>
 
-      {/* 1-tap Starter Chips FIRST for instant convenience */}
+      {/* Starter Symptoms */}
       <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
         {STARTER_SYMPTOMS.map((item) => (
           <button
@@ -81,16 +85,17 @@ export function WelcomeScreen({
         ))}
       </div>
 
-      {/* Saved Profile pill to skip repetitive questions */}
+      {/* Saved Profile */}
       <ProfileBar profile={savedProfile} onSaveProfile={onSaveProfile} />
 
-      {/* API key prompt if not configured */}
+      {/* API Key Prompt */}
       {!hasApiKey && (
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--warn-border)] bg-[var(--warn-bg)] px-4 py-2.5 text-xs text-[var(--warn-text)]">
           <div className="flex items-center gap-2">
             <KeyRound className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>Add your free Gemini API key to chat live.</span>
           </div>
+
           <button
             type="button"
             onClick={onOpenSettings}
@@ -101,7 +106,7 @@ export function WelcomeScreen({
         </div>
       )}
 
-      {/* Symptom Composer Card with optional Voice Mic */}
+      {/* Symptom Composer */}
       <form
         onSubmit={handleSubmit}
         className="glass-panel-strong mt-4 rounded-3xl p-3 shadow-xl sm:p-4"
@@ -109,6 +114,7 @@ export function WelcomeScreen({
         <label htmlFor={inputId} className="visually-hidden">
           Describe how you are feeling or what symptoms you have
         </label>
+
         <textarea
           id={inputId}
           rows={2}
@@ -123,6 +129,7 @@ export function WelcomeScreen({
           placeholder="Or type it out… “Mild fever since last night” / “Pet me jalan hai”"
           className="w-full resize-none bg-transparent px-2 py-1.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none sm:text-base"
         />
+
         <div className="mt-2 flex items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-2.5">
           <div className="flex items-center gap-2">
             {speech.supported && (
@@ -141,13 +148,16 @@ export function WelcomeScreen({
                 ) : (
                   <Mic className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
                 )}
+
                 <span>{speech.isListening ? 'Listening…' : 'Speak'}</span>
               </button>
             )}
+
             <span className="text-[11px] text-[var(--text-muted)]">
               Private • Local emergency scan
             </span>
           </div>
+
           <button
             type="submit"
             disabled={!input.trim()}
@@ -159,16 +169,28 @@ export function WelcomeScreen({
         </div>
       </form>
 
-      {/* Emergency Alert Demo */}
-      {onPreviewEmergency && (
+      {/* Preview Actions */}
+      {(onPreviewEmergency || onPreviewSampleCard) && (
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-xs text-[var(--text-muted)]">
-          <button
-            type="button"
-            onClick={onPreviewEmergency}
-            className="inline-flex min-h-8 items-center gap-1 rounded-lg px-2.5 py-1 font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--danger-bg)] hover:text-[var(--danger-text)]"
-          >
-            <span>Emergency Alert Demo</span>
-          </button>
+          {onPreviewSampleCard && (
+            <button
+              type="button"
+              onClick={onPreviewSampleCard}
+              className="inline-flex min-h-8 items-center gap-1 rounded-lg px-2.5 py-1 font-medium text-[var(--text-secondary)] transition-colors hover:bg-emerald-500/10 hover:text-emerald-400"
+            >
+              <span>Preview Sample Card</span>
+            </button>
+          )}
+
+          {onPreviewEmergency && (
+            <button
+              type="button"
+              onClick={onPreviewEmergency}
+              className="inline-flex min-h-8 items-center gap-1 rounded-lg px-2.5 py-1 font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--danger-bg)] hover:text-[var(--danger-text)]"
+            >
+              <span>Emergency Alert Demo</span>
+            </button>
+          )}
         </div>
       )}
     </motion.section>
