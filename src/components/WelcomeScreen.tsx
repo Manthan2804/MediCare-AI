@@ -63,8 +63,7 @@ export function WelcomeScreen({
         </h1>
 
         <p className="mx-auto mt-2.5 max-w-md text-sm text-[var(--text-secondary)]">
-          Tap a symptom or speak/type in English, हिंदी for instant next
-          step.
+          Tap a symptom or speak/type in English, हिंदी for instant next step.
         </p>
       </div>
 

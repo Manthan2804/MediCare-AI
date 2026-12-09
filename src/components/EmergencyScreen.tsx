@@ -44,9 +44,9 @@ export function EmergencyScreen({ match, onNewConsult }: EmergencyScreenProps) {
         </p>
 
         <p className="mt-4 text-sm text-[var(--text-secondary)]">
-          For your safety, MediCare does not suggest home remedies or medicines for urgent or
-          crisis symptoms. Please contact emergency services or go to the nearest hospital
-          emergency room immediately.
+          For your safety, MediCare does not suggest home remedies or medicines for urgent
+          or crisis symptoms. Please contact emergency services or go to the nearest
+          hospital emergency room immediately.
         </p>
 
         {/* Helpline cards */}

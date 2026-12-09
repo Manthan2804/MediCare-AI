@@ -86,7 +86,7 @@
     ),
     radial-gradient(
       50rem 36rem at 90% 10%,
-      light-dark(rgba(56, 189, 248, 0.10), rgba(56, 189, 248, 0.10)),
+      light-dark(rgba(56, 189, 248, 0.1), rgba(56, 189, 248, 0.1)),
       transparent 60%
     ),
     radial-gradient(
